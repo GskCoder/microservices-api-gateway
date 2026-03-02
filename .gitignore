@@ -1,0 +1,10 @@
+# Ignore node dependencies
+node_modules/
+
+# Ignore environment variables
+.env
+api-gateway/.env
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
