@@ -1,102 +1,145 @@
-
 # Microservices API Gateway
+A scalable API Gateway built using Node.js and Express that demonstrates production-oriented backend architecture patterns including authentication, rate limiting, load balancing, health monitoring, and observability.
 
-A scalable API Gateway built using Node.js and Express that demonstrates core backend architecture concepts including authentication, rate limiting, load balancing, health monitoring, and metrics tracking.
+This project simulates a microservices environment with multiple service instances and centralized traffic management.
 
-##  Features
-- Centralized API Gateway (Reverse Proxy)
-- JWT-based Authentication
-- Sliding Window Rate Limiting
-- Round Robin Load Balancing
-- Health Check Monitoring
-- Metrics & Observability
+
+## 🧠 Overview
+The API Gateway acts as a single entry point for all client requests and is responsible for:
+
+- Authentication & Authorization
+- Rate Limiting
+- Request Logging
+- Load Balancing
+- Health Monitoring
+- Metrics Collection
 - Centralized Error Handling
-- Multiple Microservices (User & Order Services)
+
+This project demonstrates how modern distributed backend systems are structured.
+
 
 ## 🏗 Architecture
 Client → API Gateway → Microservices
 
-The API Gateway handles:
-- Authentication
-- Rate limiting
-- Request logging
-- Metrics collection
-- Load balancing across service instances
+The gateway routes traffic to:
 
-## 📦 Project Structure
+- Multiple User Service instances (Round Robin load balancing)
+- Order Service
+
+It also applies middleware pipelines before forwarding requests.
+
+
+## ⚙️ Core Features
+
+### 🔐 JWT Authentication
+- Verifies signed tokens
+- Prevents unauthorized access
+- Attaches decoded payload to request context
+
+### 🚦 Sliding Window Rate Limiting
+- Tracks request timestamps per user
+- Enforces request limits within a time window
+- Returns HTTP 429 when limit exceeded
+
+### 🔄 Round Robin Load Balancing
+- Distributes requests evenly across multiple service instances
+- Simulates horizontal scaling
+
+### 📊 Metrics & Observability
+- Tracks total requests
+- Calculates success rate
+- Measures average response time
+- Tracks system uptime
+
+### ❤️ Health Monitoring
+- Checks availability of dependent services
+- Reports overall system health
+- Supports degraded state detection
+
+### 🛑 Centralized Error Handling
+- Prevents server crashes
+- Returns structured JSON errors
+- Avoids stack trace leakage
+
+
+## 📁 Project Structure
 microservices-api-gateway/
 │
 ├── api-gateway/
+│ ├── middleware/
+│ ├── services/
+│ └── src/
+│
 ├── user-service/
 ├── order-service/
+│
 ├── README.md
 └── .gitignore
 
-## 🛠 Setup Instructions
 
-### 1️⃣ Install dependencies
+## 🛠 Installation & Setup
 
-Inside each folder:
-cd api-gateway
-npm install
+### 1️⃣ Install Dependencies
+cd api-gateway && npm install
+cd ../user-service && npm install
+cd ../order-service && npm install
 
-cd ../user-service
-npm install
 
-cd ../order-service
-npm install
+### 2️⃣ Configure Environment Variables
+Create `.env` inside `api-gateway/`:
 
-### 2️⃣ Create `.env` inside api-gateway
 PORT=4000
 JWT_SECRET=your_secret_key
 RATE_LIMIT=100
 
+
 ### 3️⃣ Run Services
-Start User Service (multiple instances):
+
+#### Run User Service (multiple instances)
 Windows:
+
 set PORT=5001 && node index.js
 set PORT=5003 && node index.js
 
-Start Order Service:
+#### Run Order Service
 node index.js
 
-Start API Gateway:
+#### Run API Gateway
 cd api-gateway
 node src/index.js
 
-## 🔍 Available Endpoints
-| Endpoint     | Description                  |
-|--------------|------------------------------|
-| GET /health  | System health check          |
-| GET /metrics | Gateway metrics              |
-| GET /users   | User service (Load Balanced) |
-| GET /orders  | Order service                |
 
-## Observability
-- Tracks total requests
-- Calculates average response time
-- Monitors service health
-- Logs request lifecycle
+## 🔍 API Endpoints
+| Endpoint | Description |
+|----------|------------|
+| GET /health | System health status |
+| GET /metrics | Gateway performance metrics |
+| GET /users | Load-balanced user service |
+| GET /orders | Order service |
 
-## Security
-- JWT-based authentication
-- Sliding window rate limiting
-- Centralized error handling
 
-##  Purpose
-This project demonstrates backend architecture patterns used in production systems including:
+## 🔑 Example Request
+curl -H "Authorization: Bearer <TOKEN>" http://localhost:4000/users
+
+
+## 🧩 Design Patterns Demonstrated
 - API Gateway Pattern
-- Middleware Pipeline
-- Load Balancing
-- Fault Tolerance
-- Observability
+- Middleware Pipeline Pattern
+- Reverse Proxy Pattern
+- Load Balancing Strategy
+- Sliding Window Algorithm
+- Fault Isolation & Monitoring
 
-##  Future Improvements
 
+## 📌 Future Improvements
 - Redis-based distributed rate limiting
-- Circuit breaker implementation
+- Circuit Breaker implementation
 - Docker containerization
 - Kubernetes deployment
+- Centralized logging system
 
 
-Built for learning distributed backend architecture concepts.
+## 🎯 Purpose
+This project was built to understand and implement backend architectural principles commonly used in scalable distributed systems.
+
+It focuses on clarity, modularity, and system-level thinking rather than feature-heavy application development.
